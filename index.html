@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aksan | Yapı Market & Outdoor</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="back-to-top" title="Yukarı Çık"><i class="fas fa-chevron-up"></i></button>
+
+<!-- WHEEL FLOAT BUTTON -->
+<button class="wheel-float-btn" onclick="openWheelModal()" title="Şans Çarkını Çevir">
+  <i class="fas fa-dharmachakra"></i>
+  <span>Şansını<br>Dene!</span>
+</button>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <span><i class="fas fa-truck me-2" style="color:var(--orange)"></i>Siparişleriniz 24 saat içinde kargoya verilir &mdash; Ücretsiz kargo 500 TL üzeri</span>
+    <div class="d-flex gap-3">
+      <a href="#"><i class="fab fa-instagram me-1"></i>@aksanmarket</a>
+      <a href="#"><i class="fab fa-facebook me-1"></i>/aksanmarket</a>
+      <a href="#"><i class="fas fa-phone me-1"></i>0850 123 45 67</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <a class="brand" onclick="showSection('home')">
+        <div class="brand-icon">
+          <svg width="42" height="38" viewBox="0 0 42 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Red main triangle (left dominant) -->
+            <polygon points="1,37 19,2 28,37" fill="#CC1F2C"/>
+            <!-- Navy right triangle (offset, overlapping) -->
+            <polygon points="17,37 41,2 41,37" class="logo-navy" fill="#4A6BC0"/>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-text">AK<span>SAN</span></span>
+          <span class="brand-sub">Yapı Market &amp; Outdoor</span>
+        </div>
+      </a>
+      <div class="nav-search">
+        <input type="text" id="search-input" placeholder="Ürün, kategori veya marka ara..." oninput="handleSearch()">
+        <button class="nav-search-btn"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" id="nb-home" onclick="showSection('home')"><i class="fas fa-store"></i><span>Mağaza</span></button>
+        <div class="nav-divider"></div>
+        <button class="nav-btn" id="nb-favorites" onclick="showSection('favorites')" style="position:relative">
+          <i class="fas fa-heart"></i><span>Favoriler</span>
+          <span class="nav-badge" id="fav-count" style="display:none">0</span>
+        </button>
+        <button class="nav-btn" id="nb-about" onclick="showSection('about')"><i class="fas fa-info-circle"></i><span>Hakkımızda</span></button>
+        <button class="nav-btn" id="nb-help" onclick="showSection('help')"><i class="fas fa-headset"></i><span>Yardım</span></button>
+        <button class="nav-btn theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" title="Tema Değiştir">
+          <i class="fas fa-moon" id="theme-icon"></i><span id="theme-label">Gece</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-btn" id="nb-user" onclick="openAuthModal()"><i class="fas fa-user-circle"></i><span id="user-label">Giriş Yap</span></button>
+        <button class="nav-btn nav-btn-cart" onclick="showSection('cart')" style="position:relative">
+          <i class="fas fa-shopping-bag"></i><span>Sepetim</span>
+          <span class="nav-badge" id="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <div class="container">
+    <div class="cat-nav-inner">
+      <button class="cat-btn active" onclick="setCategory('all')"><i class="fas fa-th"></i>Tümü</button>
+      <button class="cat-btn" onclick="setCategory('el-aletleri')"><i class="fas fa-wrench"></i>El Aletleri</button>
+      <button class="cat-btn" onclick="setCategory('elektrik')"><i class="fas fa-bolt"></i>Elektrik & Aydınlatma</button>
+      <button class="cat-btn" onclick="setCategory('bahce')"><i class="fas fa-leaf"></i>Bahçe & Dış Mekan</button>
+      <button class="cat-btn" onclick="setCategory('kamp')"><i class="fas fa-campground"></i>Kamp & Outdoor</button>
+      <button class="cat-btn" onclick="setCategory('mobilya')"><i class="fas fa-couch"></i>Mobilya & Dekor</button>
+      <button class="cat-btn" onclick="setCategory('guvenlik')"><i class="fas fa-shield-alt"></i>Güvenlik & Sensör</button>
+      <button class="cat-btn" onclick="setCategory('halı')"><i class="fas fa-border-all"></i>Halı & Tekstil</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <!-- ══════ HOME ══════ -->
+  <div id="section-home">
+
+    <!-- HERO BANNER -->
+    <div class="hero-banner">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-glow-2"></div>
+      <div class="hero-content">
+        <div class="hero-tag"><i class="fas fa-hard-hat"></i>Türkiye'nin Güvenilir Yapı Marketi</div>
+        <h1 class="hero-title">Profesyonel Araçlar.<br><span>Güçlü Dokunuş.</span></h1>
+        <p class="hero-sub">El aletlerinden kamp ekipmanlarına, ev dekorundan bahçe ürünlerine — her şey burada.</p>
+        <button class="hero-btn" onclick="document.getElementById('shop-anchor').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-arrow-down me-2"></i>Alışverişe Başla
+        </button>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">25+</div>
+            <div class="hero-stat-label">Yıl Deneyim</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">64K+</div>
+            <div class="hero-stat-label">Mutlu Müşteri</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Ürün Çeşidi</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-deco">AK</div>
+    </div>
+
+    <!-- TRUST BAND -->
+    <div class="trust-band">
+      <div class="container">
+        <div class="trust-band-inner">
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-truck"></i></div>
+            <div>
+              <div class="trust-text-main">Ücretsiz Kargo</div>
+              <div class="trust-text-sub">500 TL üzeri siparişlerde</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-undo-alt"></i></div>
+            <div>
+              <div class="trust-text-main">14 Gün İade</div>
+              <div class="trust-text-sub">Koşulsuz iade garantisi</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-lock"></i></div>
+            <div>
+              <div class="trust-text-main">Güvenli Ödeme</div>
+              <div class="trust-text-sub">256-bit SSL şifreleme</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i class="fas fa-headset"></i></div>
+            <div>
+              <div class="trust-text-main">7/24 Destek</div>
+              <div class="trust-text-sub">Uzman müşteri hizmetleri</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN COUNTDOWN -->
+    <div class="campaign-banner">
+      <div class="container">
+        <div class="campaign-inner">
+          <div class="campaign-badge"><i class="fas fa-fire me-1"></i>KAMPANYA</div>
+          <div class="campaign-text">Yaz İndirimi Başladı! <span>Seçili ürünlerde %25'e varan indirim</span></div>
+          <div class="countdown">
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-days">00</div>
+              <div class="countdown-label">Gün</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-hours">00</div>
+              <div class="countdown-label">Saat</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-mins">00</div>
+              <div class="countdown-label">Dakika</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-item">
+              <div class="countdown-num" id="cd-secs">00</div>
+              <div class="countdown-label">Saniye</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOP LAYOUT -->
+    <div class="shop-layout" id="shop-anchor">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="filter-section">
+          <div class="filter-title">Fiyat Aralığı</div>
+          <div class="price-range-wrap">
+            <input type="range" class="range-slider" id="price-max" min="100" max="3000" value="3000" oninput="applyFilters()">
+            <div class="price-inputs">
+              <input type="number" class="price-input" id="price-min-in" value="0" placeholder="Min" oninput="applyFilters()">
+              <input type="number" class="price-input" id="price-max-in" value="3000" placeholder="Max" oninput="applyFilters()">
+            </div>
+          </div>
+        </div>
+        <div class="filter-section">
+          <div class="filter-title">Puan</div>
+          <div id="rating-filters">
+            <div class="filter-item" onclick="toggleRatingFilter(4)" id="rf-4">
+              <div class="filter-check"><i class="fas fa-check"></i></div>
+              <span class="filter-label">4 Yıldız ve üzeri</span>
+            </div>
+            <div class="filter-item" onclick="toggleRatingFilter(3)" id="rf-3">
+              <div class="filter-check"><i class="fas fa-check"></i></div>
+              <span class="filter-label">3 Yıldız ve üzeri</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-section">
+          <div class="filter-title">Stok Durumu</div>
+          <div class="filter-item checked" id="fi-stock" onclick="this.classList.toggle('checked'); applyFilters()">
+            <div class="filter-check"><i class="fas fa-check"></i></div>
+            <span class="filter-label">Stokta Var</span>
+          </div>
+          <div class="filter-item" id="fi-new" onclick="this.classList.toggle('checked'); applyFilters()">
+            <div class="filter-check"><i class="fas fa-check"></i></div>
+            <span class="filter-label">Yeni Ürün</span>
+          </div>
+          <div class="filter-item" id="fi-discount" onclick="this.classList.toggle('checked'); applyFilters()">
+            <div class="filter-check"><i class="fas fa-check"></i></div>
+            <span class="filter-label">İndirimli</span>
+          </div>
+        </div>
+        <div class="filter-section">
+          <div class="filter-title">Kategori</div>
+          <div id="sidebar-cats"></div>
+        </div>
+        <button onclick="resetFilters()" style="width:100%;background:var(--dark-3);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:9px;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;transition:var(--transition)" onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)'" onmouseout="this.style.borderColor='var(--border-light)';this.style.color='var(--text-muted)'">
+          <i class="fas fa-undo me-2"></i>Filtreleri Sıfırla
+        </button>
+      </div>
+
+      <!-- SHOP CONTENT -->
+      <div class="shop-content">
+        <div class="sort-bar">
+          <div class="result-count"><strong id="result-count">0</strong> ürün listeleniyor</div>
+          <div class="d-flex align-items-center" style="gap:12px">
+            <select class="sort-select" id="sort-select" onchange="applyFilters()">
+              <option value="default">Varsayılan Sıralama</option>
+              <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+              <option value="rating">En Yüksek Puan</option>
+              <option value="reviews">En Çok Yorumlanan</option>
+              <option value="name">A-Z</option>
+            </select>
+            <div class="view-btns">
+              <button class="view-btn active" id="vb-grid" onclick="setView('grid')"><i class="fas fa-th"></i></button>
+              <button class="view-btn" id="vb-list" onclick="setView('list')"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="pagination-wrap" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ ABOUT ══════ -->
+  <div id="section-about" class="d-none">
+    <div class="about-section">
+      <div class="about-grid">
+        <div class="animate-on-scroll">
+          <div class="about-tag"><i class="fas fa-hammer me-1"></i>Biz Kimiz</div>
+          <h2 class="about-h2">Ustalık ve Maceranın<br>Buluşma Noktası</h2>
+          <p class="about-p">Aksan olarak 1998'den bu yana Türkiye'nin her köşesinde güvenilir yapı market ve outdoor ekipman çözümleri sunuyoruz. Hem evinizdeki tamirat işlerinde en sağlam el aletleri, hem de doğadaki kaçamaklarınızda en konforlu kamp ekipmanları için doğru adresiniziz.</p>
+          <p class="about-p">Uzman ekibimiz ve geniş ürün yelpazemizle 25 yıldır yanınızdayız. Her ürün titizlikle seçilir, her hizmet özenle sunulur.</p>
+        </div>
+        <div class="about-img animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1530124560676-41bc182740a3?w=800" alt="Atölye">
+        </div>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat animate-on-scroll">
+          <div class="about-stat-num" data-target="25" data-suffix="+">0</div>
+          <div class="about-stat-label">Yıl Deneyim</div>
+        </div>
+        <div class="about-stat animate-on-scroll">
+          <div class="about-stat-num" data-target="64000" data-suffix="+">0</div>
+          <div class="about-stat-label">Mutlu Müşteri</div>
+        </div>
+        <div class="about-stat animate-on-scroll">
+          <div class="about-stat-num" data-target="500" data-suffix="+">0</div>
+          <div class="about-stat-label">Ürün Çeşidi</div>
+        </div>
+        <div class="about-stat animate-on-scroll">
+          <div class="about-stat-num" data-target="99" data-suffix="%">0</div>
+          <div class="about-stat-label">Müşteri Memnuniyeti</div>
+        </div>
+      </div>
+      <div class="about-values">
+        <div class="about-value-card animate-on-scroll">
+          <div class="about-value-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="about-value-title">Güven & Kalite</div>
+          <p class="about-value-text">Her ürünü sertifikalı tedarikçilerden temin eder, kalite kontrolden geçirip müşterilerimize ulaştırırız.</p>
+        </div>
+        <div class="about-value-card animate-on-scroll">
+          <div class="about-value-icon"><i class="fas fa-truck"></i></div>
+          <div class="about-value-title">Hızlı Teslimat</div>
+          <p class="about-value-text">Siparişleriniz 24 saat içinde kargoya verilir. 500 TL ve üzeri alışverişlerde kargo ücretsizdir.</p>
+        </div>
+        <div class="about-value-card animate-on-scroll">
+          <div class="about-value-icon"><i class="fas fa-headset"></i></div>
+          <div class="about-value-title">7/24 Destek</div>
+          <p class="about-value-text">Uzman destek ekibimiz sorularınız ve önerileriniz için her zaman yanınızdadır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ HELP ══════ -->
+  <div id="section-help" class="d-none">
+    <div class="help-section">
+      <h2 class="about-h2" style="margin-bottom:32px">Nasıl Yardımcı Olabiliriz?</h2>
+      <div class="help-cards">
+        <div class="help-card animate-on-scroll">
+          <div class="help-card-icon"><i class="fas fa-truck"></i></div>
+          <h5>Kargo & Teslimat</h5>
+          <p>Tüm siparişler 24 saat içinde kargoya verilir. 500 TL üzeri alışverişlerde ücretsiz kargo fırsatından yararlanırsınız. Anlaşmalı kargo firmaları: Aras, Yurtiçi, MNG.</p>
+        </div>
+        <div class="help-card animate-on-scroll">
+          <div class="help-card-icon"><i class="fas fa-undo"></i></div>
+          <h5>İade & Değişim</h5>
+          <p>Ürünü aldığınız tarihten itibaren 14 gün içinde koşulsuz iade hakkınız bulunmaktadır. İade işleminiz 3-5 iş günü içinde tamamlanır.</p>
+        </div>
+        <div class="help-card animate-on-scroll">
+          <div class="help-card-icon"><i class="fas fa-credit-card"></i></div>
+          <h5>Ödeme Seçenekleri</h5>
+          <p>Tüm kredi kartlarına 6 aya varan taksit imkânı. Kapıda ödeme ve havale/EFT seçenekleri de mevcuttur.</p>
+        </div>
+      </div>
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:20px">Sıkça Sorulan Sorular</h3>
+      <div id="faq-list"></div>
+    </div>
+  </div>
+
+  <!-- ══════ FAVORITES ══════ -->
+  <div id="section-favorites" class="d-none">
+    <div class="fav-section">
+      <h2 style="font-family:'Syne',sans-serif;font-weight:800;margin-bottom:24px;font-size:1.8rem"><i class="fas fa-heart me-2" style="color:#EF4444"></i>Favori Ürünlerim</h2>
+      <div class="product-grid" id="fav-grid"></div>
+      <div id="fav-empty" class="cart-empty d-none">
+        <i class="fas fa-heart"></i>
+        <p>Henüz favori ürün eklemediniz.</p>
+        <button onclick="showSection('home')" class="btn-checkout" style="width:auto;padding:12px 28px;margin-top:16px">Alışverişe Başla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ CART + PAYMENT ══════ -->
+  <div id="section-cart" class="d-none">
+    <!-- CART -->
+    <div id="cart-main" class="cart-section">
+      <h2 style="font-family:'Syne',sans-serif;font-weight:800;margin-bottom:24px;font-size:1.8rem"><i class="fas fa-shopping-bag me-2" style="color:var(--orange)"></i>Alışveriş Sepetim</h2>
+      <div class="cart-grid">
+        <div>
+          <div id="cart-items-list"></div>
+          <div id="cart-empty-msg" class="cart-empty d-none">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Sepetiniz boş.</p>
+            <button onclick="showSection('home')" class="btn-checkout" style="width:auto;padding:12px 28px;margin-top:16px">Alışverişe Başla</button>
+          </div>
+        </div>
+        <div>
+          <div class="cart-summary-card">
+            <h5 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px">Sipariş Özeti</h5>
+
+            <!-- Coupon Code -->
+            <div class="coupon-wrap">
+              <input type="text" class="coupon-input" id="coupon-input" placeholder="Kupon kodu giriniz...">
+              <button class="coupon-btn" onclick="applyCoupon()"><i class="fas fa-tag me-1"></i>Uygula</button>
+            </div>
+            <div class="coupon-msg" id="coupon-msg"></div>
+
+            <div class="summary-row"><span>Ürünler</span><span id="cart-subtotal">0 TL</span></div>
+            <div class="summary-row" id="cart-discount-row" style="display:none"><span style="color:var(--success)">İndirim</span><span id="cart-discount" style="color:var(--success)">-0 TL</span></div>
+            <div class="summary-row"><span>Kargo</span><span id="cart-shipping" style="color:var(--success)">Ücretsiz</span></div>
+            <div class="summary-row"><span style="color:var(--text);font-weight:700">Toplam</span><span class="summary-total" id="cart-total">0 TL</span></div>
+            <button class="btn-checkout" onclick="goToPayment()"><i class="fas fa-lock me-2"></i>Güvenli Ödeme</button>
+            <div style="text-align:center;font-size:0.75rem;color:var(--text-dim);margin-top:12px"><i class="fas fa-shield-alt me-1"></i>256-bit SSL Şifreli Güvenli Ödeme</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div id="payment-main" class="payment-section d-none">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+        <button onclick="backToCart()" style="background:var(--dark-3);border:1px solid var(--border-light);border-radius:var(--radius-sm);padding:9px 14px;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;transition:var(--transition)" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'"><i class="fas fa-arrow-left me-2"></i>Sepete Dön</button>
+        <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;margin:0">Ödeme</h2>
+      </div>
+      <div class="payment-grid">
+        <div>
+          <div class="payment-card-box">
+            <h5><i class="fas fa-map-marker-alt me-2" style="color:var(--orange)"></i>Teslimat Adresi</h5>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="form-group"><label class="form-label">Ad</label><input type="text" class="form-input" placeholder="Adınız"></div>
+              <div class="form-group"><label class="form-label">Soyad</label><input type="text" class="form-input" placeholder="Soyadınız"></div>
+              <div class="form-group" style="grid-column:1/-1"><label class="form-label">Adres</label><input type="text" class="form-input" placeholder="Cadde, sokak, numara..."></div>
+              <div class="form-group"><label class="form-label">İl</label><input type="text" class="form-input" placeholder="İl"></div>
+              <div class="form-group"><label class="form-label">İlçe</label><input type="text" class="form-input" placeholder="İlçe"></div>
+            </div>
+          </div>
+          <div class="payment-card-box">
+            <h5><i class="fas fa-credit-card me-2" style="color:var(--orange)"></i>Ödeme Yöntemi</h5>
+            <div class="pay-method-btns">
+              <div class="pay-method-btn active" id="pm-card" onclick="setPayMethod('card')"><i class="fas fa-credit-card"></i>Kredi / Banka Kartı</div>
+              <div class="pay-method-btn" id="pm-cash" onclick="setPayMethod('cash')"><i class="fas fa-money-bill-wave"></i>Kapıda Ödeme</div>
+              <div class="pay-method-btn" id="pm-transfer" onclick="setPayMethod('transfer')"><i class="fas fa-university"></i>Havale / EFT</div>
+            </div>
+            <div id="card-form">
+              <div style="display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:20px">
+                <div class="form-group"><label class="form-label">Kart Sahibi</label><input type="text" class="form-input" placeholder="Ad Soyad"></div>
+                <div class="form-group"><label class="form-label">Kart Numarası</label><input type="text" class="form-input" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                  <div class="form-group"><label class="form-label">Son Kullanma</label><input type="text" class="form-input" placeholder="AA / YY"></div>
+                  <div class="form-group"><label class="form-label">CVV</label><input type="text" class="form-input" placeholder="***"></div>
+                </div>
+              </div>
+              <h5 style="margin-bottom:12px">Taksit Seçenekleri</h5>
+              <div style="overflow-x:auto">
+                <table class="installment-table">
+                  <thead><tr><th>Banka</th><th>Tek Çekim</th><th>3 Taksit</th><th>6 Taksit</th></tr></thead>
+                  <tbody id="installment-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="cash-form" style="display:none;color:var(--text-muted);font-size:0.875rem;padding:16px;background:var(--dark-3);border-radius:var(--radius-sm)">
+              <i class="fas fa-info-circle me-2" style="color:var(--orange)"></i>Kapıda ödeme seçeneğini seçtiniz. Ürün teslimatında nakit veya POS cihazı ile ödeme yapabilirsiniz. Kapıda ödeme için ek ücret alınmaz.
+            </div>
+            <div id="transfer-form" style="display:none;padding:16px;background:var(--dark-3);border-radius:var(--radius-sm)">
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px">Aşağıdaki hesap bilgilerine havale / EFT yapınız:</p>
+              <div style="font-size:0.85rem;color:var(--text);line-height:2">
+                <div><span style="color:var(--text-dim)">Banka:</span> Ziraat Bankası</div>
+                <div><span style="color:var(--text-dim)">Şube:</span> Kadıköy</div>
+                <div><span style="color:var(--text-dim)">IBAN:</span> TR00 0000 0000 0000 0000 0000 00</div>
+                <div><span style="color:var(--text-dim)">Alıcı:</span> Aksan Yapı Market Ltd. Şti.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="cart-summary-card">
+            <h5 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px">Ödeme Özeti</h5>
+            <div id="payment-summary-items" style="margin-bottom:12px;max-height:200px;overflow-y:auto"></div>
+            <div class="summary-row"><span>Ara Toplam</span><span id="pay-subtotal">0 TL</span></div>
+            <div class="summary-row"><span>Kargo</span><span style="color:var(--success)">Ücretsiz</span></div>
+            <div class="summary-row"><span style="color:var(--text);font-weight:700">Toplam</span><span class="summary-total" id="pay-total">0 TL</span></div>
+            <button class="btn-checkout" onclick="completeOrder()"><i class="fas fa-check me-2"></i>Siparişi Onayla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal" onclick="this.id==='detail-modal'&&closeDetail()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h4 id="d-title"></h4>
+      <button class="modal-close" onclick="closeDetail()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-grid">
+        <div>
+          <div class="detail-img"><img id="d-img" src="" alt=""></div>
+          <div class="detail-price" id="d-price"></div>
+          <div class="detail-specs">
+            <div class="detail-spec-title">Özellikler</div>
+            <ul class="detail-spec-list" id="d-specs"></ul>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn-add" style="padding:12px;flex:1" onclick="addToCart(activeProductId)"><i class="fas fa-shopping-bag me-2"></i>Sepete Ekle</button>
+            <button class="btn-detail" onclick="toggleFav(activeProductId)" id="d-fav-btn" style="width:44px;height:44px"><i class="fas fa-heart"></i></button>
+          </div>
+        </div>
+        <div>
+          <div class="review-title">Değerlendirme Yap</div>
+          <div class="star-pick" id="star-pick">
+            <i class="fas fa-star" data-val="1"></i>
+            <i class="fas fa-star" data-val="2"></i>
+            <i class="fas fa-star" data-val="3"></i>
+            <i class="fas fa-star" data-val="4"></i>
+            <i class="fas fa-star" data-val="5"></i>
+          </div>
+          <textarea class="review-textarea" id="review-textarea" rows="3" placeholder="Ürün hakkındaki görüşlerinizi paylaşın..."></textarea>
+          <button onclick="saveReview()" style="width:100%;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:white;border:none;border-radius:var(--radius-sm);padding:10px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;margin-top:10px;margin-bottom:20px;transition:var(--transition);box-shadow:0 4px 16px rgba(232,98,26,0.3)" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">Yorumu Gönder</button>
+          <div class="review-title">Müşteri Yorumları</div>
+          <div id="d-comments" style="max-height:280px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal" onclick="this.id==='auth-modal'&&closeAuth()">
+  <div class="modal-box auth-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h4 id="auth-modal-title">Hesabım</h4>
+      <button class="modal-close" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <!-- Logged Out -->
+      <div id="auth-logged-out">
+        <div class="auth-tabs">
+          <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Giriş Yap</div>
+          <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Kayıt Ol</div>
+        </div>
+        <!-- LOGIN -->
+        <div class="auth-form active" id="form-login">
+          <div class="form-group"><label class="form-label">E-posta Adresi</label><input type="email" class="form-input" id="login-email" placeholder="ornek@mail.com"></div>
+          <div class="form-group"><label class="form-label">Şifre</label><input type="password" class="form-input" id="login-pass" placeholder="••••••••"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.8rem">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-muted)"><input type="checkbox" style="accent-color:var(--orange)"> Beni Hatırla</label>
+            <a href="#" style="color:var(--orange);text-decoration:none">Şifremi Unuttum</a>
+          </div>
+          <button class="btn-primary-full" onclick="doLogin()"><i class="fas fa-sign-in-alt me-2"></i>Giriş Yap</button>
+          <div class="auth-divider">veya</div>
+          <button class="btn-social"><img src="https://www.google.com/favicon.ico" width="18"> Google ile Devam Et</button>
+        </div>
+        <!-- REGISTER -->
+        <div class="auth-form" id="form-register">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group"><label class="form-label">Ad</label><input type="text" class="form-input" id="reg-name" placeholder="Adınız"></div>
+            <div class="form-group"><label class="form-label">Soyad</label><input type="text" class="form-input" id="reg-surname" placeholder="Soyadınız"></div>
+          </div>
+          <div class="form-group"><label class="form-label">E-posta</label><input type="email" class="form-input" id="reg-email" placeholder="ornek@mail.com"></div>
+          <div class="form-group"><label class="form-label">Telefon</label><input type="tel" class="form-input" id="reg-phone" placeholder="05XX XXX XX XX"></div>
+          <div class="form-group"><label class="form-label">Şifre</label><input type="password" class="form-input" id="reg-pass" placeholder="En az 8 karakter"></div>
+          <div class="form-group"><label class="form-label">Şifre Tekrar</label><input type="password" class="form-input" id="reg-pass2" placeholder="••••••••"></div>
+          <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:12px"><input type="checkbox" style="accent-color:var(--orange)"> <a href="#" style="color:var(--orange);text-decoration:none">Kullanım Koşulları</a>'nı ve <a href="#" style="color:var(--orange);text-decoration:none">Gizlilik Politikası</a>'nı kabul ediyorum.</div>
+          <button class="btn-primary-full" onclick="doRegister()"><i class="fas fa-user-plus me-2"></i>Hesap Oluştur</button>
+        </div>
+      </div>
+      <!-- Logged In -->
+      <div id="auth-logged-in" style="display:none">
+        <div class="user-info-bar">
+          <div class="user-avatar" id="user-avatar-circle">U</div>
+          <div>
+            <div class="user-name-txt" id="user-fullname"></div>
+            <div class="user-email-txt" id="user-email-display"></div>
+          </div>
+          <button onclick="doLogout()" style="margin-left:auto;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:var(--radius-sm);padding:7px 12px;color:#EF4444;cursor:pointer;font-size:0.8rem;font-family:'DM Sans',sans-serif;transition:var(--transition)" onmouseover="this.style.background='rgba(239,68,68,0.2)'" onmouseout="this.style.background='rgba(239,68,68,0.1)'"><i class="fas fa-sign-out-alt me-1"></i>Çıkış</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)" onclick="showSection('favorites');closeAuth()" onmouseover="this.style.borderColor='rgba(239,68,68,0.3)'" onmouseout="this.style.borderColor='var(--border)'">
+            <i class="fas fa-heart" style="color:#EF4444;font-size:1.5rem;margin-bottom:8px;display:block"></i>
+            <div style="font-weight:600;font-size:0.875rem">Favorilerim</div>
+            <div style="font-size:0.75rem;color:var(--text-dim);margin-top:4px" id="user-fav-count">0 ürün</div>
+          </div>
+          <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)" onclick="showSection('cart');closeAuth()" onmouseover="this.style.borderColor='rgba(232,98,26,0.3)'" onmouseout="this.style.borderColor='var(--border)'">
+            <i class="fas fa-shopping-bag" style="color:var(--orange);font-size:1.5rem;margin-bottom:8px;display:block"></i>
+            <div style="font-weight:600;font-size:0.875rem">Sepetim</div>
+            <div style="font-size:0.75rem;color:var(--text-dim);margin-top:4px" id="user-cart-count">0 ürün</div>
+          </div>
+          <div style="background:var(--dark-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;grid-column:1/-1;transition:var(--transition)" onmouseover="this.style.borderColor='rgba(34,197,94,0.3)'" onmouseout="this.style.borderColor='var(--border)'">
+            <i class="fas fa-box" style="color:var(--success);font-size:1.5rem;margin-bottom:8px;display:block"></i>
+            <div style="font-weight:600;font-size:0.875rem">Siparişlerim</div>
+            <div style="font-size:0.75rem;color:var(--text-dim);margin-top:4px">Son siparişinizi takip edin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHEEL MODAL -->
+<div class="modal-overlay" id="wheel-modal" onclick="this.id==='wheel-modal'&&closeWheelModal()">
+  <div class="modal-box wheel-modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h4><i class="fas fa-dharmachakra me-2" style="color:var(--orange)"></i>Şans Çarkı</h4>
+      <button class="modal-close" onclick="closeWheelModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="text-align:center;color:var(--text-muted);font-size:0.88rem;margin-bottom:22px">
+        <i class="fas fa-gift me-1" style="color:var(--orange)"></i>
+        Çarkı çevir, indirim kazan! Kazandığın kodu <strong style="color:var(--text)">sepette kupon alanına</strong> yapıştır.
+      </p>
+      <div class="wheel-container">
+        <div class="wheel-pointer"><i class="fas fa-caret-down"></i></div>
+        <canvas id="wheel-canvas" width="340" height="340"></canvas>
+      </div>
+      <button class="wheel-spin-btn" id="wheel-spin-btn" onclick="spinWheel()">
+        <i class="fas fa-play me-2"></i>Çarkı Çevir!
+      </button>
+      <div id="wheel-result" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <!-- Newsletter -->
+  <div class="newsletter-band">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <h4><i class="fas fa-envelope me-2" style="color:var(--orange)"></i>Bültene Abone Ol</h4>
+          <p>Kampanya ve yeni ürünlerden ilk siz haberdar olun!</p>
+        </div>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" id="newsletter-email" placeholder="E-posta adresiniz...">
+          <button class="newsletter-btn" onclick="subscribeNewsletter()"><i class="fas fa-paper-plane me-2"></i>Abone Ol</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Main -->
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" onclick="showSection('home')" style="cursor:pointer">
+            <div class="brand-icon">
+              <svg width="42" height="38" viewBox="0 0 42 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="1,37 19,2 28,37" fill="#CC1F2C"/>
+                <polygon points="17,37 41,2 41,37" class="logo-navy" fill="#4A6BC0"/>
+              </svg>
+            </div>
+            <div class="brand-text-wrap">
+              <span class="brand-text">AK<span>SAN</span></span>
+              <span class="brand-sub">Yapı Market &amp; Outdoor</span>
+            </div>
+          </a>
+          <p>Türkiye'nin güvenilir yapı market ve outdoor ekipman tedarikçisi. 1998'den bu yana kalite ve güven.</p>
+          <div class="social-links" style="margin-top:16px">
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h6>Kategoriler</h6>
+          <a href="#" onclick="setCategory('el-aletleri');showSection('home')">El Aletleri</a>
+          <a href="#" onclick="setCategory('elektrik');showSection('home')">Elektrik & Aydınlatma</a>
+          <a href="#" onclick="setCategory('bahce');showSection('home')">Bahçe & Dış Mekan</a>
+          <a href="#" onclick="setCategory('kamp');showSection('home')">Kamp & Outdoor</a>
+          <a href="#" onclick="setCategory('mobilya');showSection('home')">Mobilya & Dekor</a>
+        </div>
+        <div class="footer-col">
+          <h6>Kurumsal</h6>
+          <a href="#" onclick="showSection('about')">Hakkımızda</a>
+          <a href="#">Kariyer</a>
+          <a href="#">Bayi Başvurusu</a>
+          <a href="#">Basın Odası</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+          <h6>Yardım & İletişim</h6>
+          <a href="#" onclick="showSection('help')">Sık Sorulan Sorular</a>
+          <a href="#">Kargo Takibi</a>
+          <a href="#">İade & Değişim</a>
+          <a href="#">Gizlilik Politikası</a>
+          <a href="#"><i class="fas fa-phone me-1"></i>0850 123 45 67</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Tüm Hakları Saklıdır &copy; 2026 Aksan Yapı Market Ltd. Şti.</span>
+        <div style="display:flex;gap:12px;align-items:center">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" height="22" style="opacity:0.5">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" height="14" style="opacity:0.5">
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
